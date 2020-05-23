@@ -1,4 +1,3 @@
-# Job System
 ## Goal
 The final goal of the job system is to create a safe asynchronized task executer that effectively utilizes all cores in the CPU. 
 
