@@ -16,6 +16,7 @@ Enities are currently simply a class that holds pointers to components, for easy
 Usage of the ECS is still under discussion, as we'll need to write some game code to find out what works best for making the different systems to update our components multithreadable, efficient, and easy to use. The current implementation is meant to be used roughly as follows:
 
 **Game code**
+
 `
 UniqueID entityID = AddEntity();
 Entity* entityPtr = GetEntity(entityID);
