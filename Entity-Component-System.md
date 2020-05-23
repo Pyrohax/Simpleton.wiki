@@ -16,14 +16,14 @@ Enities are currently simply a class that holds pointers to components, for easy
 Usage of the ECS is still under discussion, as we'll need to write some game code to find out what works best for making the different systems to update our components multithreadable, efficient, and easy to use. The current implementation is meant to be used roughly as follows:
 
 **Game code**
-
-`UniqueID entityID = AddEntity();`
-`Entity* entityPtr = GetEntity(entityID);`
-`UniqueID componentID = AddComponent<TransformComponent>();`
-`TransformComponent* componentPtr = GetComponent<TransformComponent>(componentID);`
-`entityPtr->myComponentIDList.push_back(componentID);`
-`componentPtr->SetPos(componentPtr->GetPos() + glm::vec3(100, 0, 0));`
-
+```cpp
+UniqueID entityID = AddEntity();
+Entity* entityPtr = GetEntity(entityID);
+UniqueID componentID = AddComponent<TransformComponent>();
+TransformComponent* componentPtr = GetComponent<TransformComponent>(componentID);
+entityPtr->myComponentIDList.push_back(componentID);
+componentPtr->SetPos(componentPtr->GetPos() + glm::vec3(100, 0, 0));
+```
 Keep in mind that using the ID will always give you the right value, although the data behind the pointer to the entity or component might change from frame to frame (in case of array resizes, for example).
 
 ## Future goals
