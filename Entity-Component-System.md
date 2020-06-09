@@ -1,4 +1,4 @@
-# Entity Component System
+## Introduction
 The Entity Component System (ECS) is currently setup as follows.
 
 ## Components
