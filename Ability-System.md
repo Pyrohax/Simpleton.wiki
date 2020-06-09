@@ -3,15 +3,18 @@ The ability system works using tags to identify if an ability is supposed to be 
 It's still quite small, but it works according to the following example:
 
 ```
+// Creating an entity, adding a tag to it, and creating an ability effect function to be called on the effect.
 UniqueID entity = AddEntity();
-auto testLambda = []() { Log::Print("Test function ran, ability system works.");	};
 myAbilitySystem.AddTag(AbilityTag::Player, entity);
+auto testLambda = []() { Log::Print("Test function ran, ability system works.");	};
 
+// Creating some abilities with different targeting configurations: The affect-tags, the ignore-tags, the action, and if the affect should override the ignore (default false).
 Ability testAbility1(std::vector<AbilityTag>{AbilityTag::Player}, std::vector<AbilityTag>{}, testLambda, false);
 Ability testAbility2(std::vector<AbilityTag>{AbilityTag::Player}, std::vector<AbilityTag>{AbilityTag::Player}, testLambda, false);
 Ability testAbility3(std::vector<AbilityTag>{AbilityTag::Any}, std::vector<AbilityTag>{AbilityTag::Player}, testLambda, true);
 Ability testAbility4(std::vector<AbilityTag>{AbilityTag::Any}, std::vector<AbilityTag>{AbilityTag::Player}, testLambda, false);
 
+// Starting the abilities with a target.
 myAbilitySystem.StartAbilityOnEntity(testAbility1, entity);
 myAbilitySystem.StartAbilityOnEntity(testAbility2, entity);
 myAbilitySystem.StartAbilityOnEntity(testAbility3, entity);
