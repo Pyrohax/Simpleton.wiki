@@ -12,7 +12,7 @@ myAbilitySystem.AddTag(AbilityTag::Player, entity);
 auto testLambda = []() { Log::Print("Test function ran, ability system works.");	};
 
 // Creating some abilities with different targeting configurations: 
-// The affect-tags, the ignore-tags, the action, and if the affect should override the ignore (default false).
+// The affect-tags, the ignore-tags, the action, and if the "affect" should override the ignore (default false).
 Ability testAbility1(std::vector<AbilityTag>{AbilityTag::Player}, std::vector<AbilityTag>{}, testLambda, false);
 Ability testAbility2(std::vector<AbilityTag>{AbilityTag::Player}, std::vector<AbilityTag>{AbilityTag::Player}, testLambda, false);
 Ability testAbility3(std::vector<AbilityTag>{AbilityTag::Any}, std::vector<AbilityTag>{AbilityTag::Player}, testLambda, true);
