@@ -18,11 +18,6 @@ There are a few goals that we can aim for in order to keep the codebase easy to 
 ## C++
 Code written in C++ should follow these guidelines.
 
-Indentation should 1 Tab (4 spaces).
-Variable names should be prefixed with `my`.
-Variable names should use pascal case.
-Parameters/arguments should be prefixed with `a`.
-
 Example of `Foo.hpp`
 ```C++
 class Foo
@@ -50,7 +45,66 @@ void Foo::Update(double aDeltaTime)
 {
     myDeltaTimeAccumulator += aDeltaTime;
 }
+```
 
+### Style
+* Indentation should 1 Tab (4 spaces).
+* Braces should be placed on newlines.
+* Don't align indentation that results in separate columns of code (declaration).
+* Single-expression statements and loops may leave out braces, as well as single-line functions.
+* Prefer using 1 space to separate arguments.
+* Apply rules for padding class members by ordering them from largest to smallest.
+* Make use of forward deceleration in header files.
+* Prefer writing descriptive code over comments in code.
+
+### Naming
+Member variable names should be prefixed with `my`.
+Variable names should use pascal case.
+Functional Parameters/arguments should be prefixed with `a`.
+Local-scope variables should be named using camel case.
+
+```C++
+class Foo
+{
+public:
+   Foo();
+
+   void Bar(const std::string& aBarName);
+
+private:
+   int myBarName;
+};
+```
+
+### Pointer and reference placement
+For simple pointers or references, the asterisk or ampersand symbol is considered part of the type and should be placed immediately after the type name.
+When type modifiers are added to the right of type it may affect the placement of the asterisk or ampersand, in this case spacing is allowed. When using compound pointers or references, take care where the modifier is so that it's making the correct part constant.
+```C++
+Type* foo;
+Type& bar;
+Type const* foobar;
+```
+
+### Enumerators
+Both un-scoped (global) and scoped enumerators should be declared using pascal case. Each entry in the enumerators should be pascal case as well.
+```C++
+enum class WeekDays
+{
+   Monday,
+   Tuesday
+};
+```
+
+### Constants
+Defined constants/macros should be declared using pascal case and underscores to separate words.
+```C++
+#define FOO_BAR 64
+```
+
+## Functions
+Function names should be declared using camel case.
+```C++
+bool Foo::GetBarName() const;
 ```
 
 ## GLSL
