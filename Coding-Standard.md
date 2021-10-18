@@ -38,8 +38,7 @@ Example of `Foo.cpp`
 
 Foo::Foo()
     : myDeltaTimeAccumulator(0)
-{
-}
+{}
 
 void Foo::Update(double aDeltaTime)
 {
@@ -59,7 +58,7 @@ void Foo::Update(double aDeltaTime)
 
 ### Naming
 Member variable names should be prefixed with `my`.
-Variable names should use pascal case.
+Variable names should use camel case including the prefix.
 Functional Parameters/arguments should be prefixed with `a`.
 Local-scope variables should be named using camel case.
 
@@ -82,7 +81,7 @@ When type modifiers are added to the right of type it may affect the placement o
 ```C++
 Type* foo;
 Type& bar;
-Type const* foobar;
+Type const* fooBar;
 ```
 
 ### Enumerators
@@ -96,13 +95,13 @@ enum class WeekDays
 ```
 
 ### Constants
-Defined constants/macros should be declared using pascal case and underscores to separate words.
+Defined constants/macros should be declared using capitalized characters and underscores to separate words.
 ```C++
 #define FOO_BAR 64
 ```
 
 ## Functions
-Function names should be declared using camel case.
+Function names should be declared using pascal case.
 ```C++
 bool Foo::GetBarName() const;
 ```
